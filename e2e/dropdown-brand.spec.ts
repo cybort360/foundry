@@ -19,7 +19,7 @@ test('logo loads and dropdowns retain their surrounding theme while open', async
   for (const scene of scenes) {
     await page.goto(scene.url);
     if (scene.name === 'graph') await page.getByRole('tab', {name: 'Compare', exact: true}).click();
-    if (scene.name === 'catalog' && !await page.locator(scene.selector).isVisible()) await page.locator('.filter-disclosure > summary').click();
+    if (scene.name === 'catalog' && isMobile) await page.locator('.filter-disclosure > summary').click();
     const select = page.locator(scene.selector).first();
     await expect(select).toBeVisible();
     expect(await select.evaluate(el => getComputedStyle(el).colorScheme)).toBe(scene.scheme);
