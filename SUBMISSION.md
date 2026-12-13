@@ -50,7 +50,7 @@ The current local publication check passed 250 unit tests and 54 Chromium browse
 - Real-money payments and provider WebSocket streaming are disabled in production.
 - Creator versions store application configuration, rather than frozen provider data.
 - API keys, local storage and deployment credentials are excluded from the repository.
-- Video automation uses an isolated Solana signing account and sends no transactions. Generated demo accounts are removed after recording.
+- The finished video records a local copy of the app with live CoinGecko data and an isolated Solana signing account. No transactions are sent. The recording account is removed after the take.
 
 ## Origin and eligibility
 

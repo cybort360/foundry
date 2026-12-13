@@ -73,11 +73,20 @@ result = {
 }
 
 if "--check" in sys.argv:
-    # CI: the committed fixture must equal what this reference computes now.
+    # Python versions and platform math libraries differ at the last floating-point
+    # digit. Keep integers and structure exact, with a strict tolerance for floats.
+    def same(a, b):
+        if isinstance(a, dict) and isinstance(b, dict):
+            return a.keys() == b.keys() and all(same(a[k], b[k]) for k in a)
+        if isinstance(a, list) and isinstance(b, list):
+            return len(a) == len(b) and all(same(x, y) for x, y in zip(a, b))
+        if isinstance(a, (int, float)) and isinstance(b, (int, float)) and (isinstance(a, float) or isinstance(b, float)):
+            return math.isclose(a, b, rel_tol=1e-12, abs_tol=1e-12)
+        return type(a) is type(b) and a == b
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tests", "fixtures", "finance-reference.json")
     with open(path) as fh:
         committed = json.load(fh)
-    if committed != json.loads(json.dumps(result)):
+    if not same(committed, json.loads(json.dumps(result))):
         sys.exit("tests/fixtures/finance-reference.json differs from scripts/finance-reference.py: regenerate and review")
     print("finance reference fixture matches")
 else:

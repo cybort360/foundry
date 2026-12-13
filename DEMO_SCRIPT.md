@@ -1,38 +1,53 @@
-# FOUNDRY: three-minute demo script
+# Foundry demo script
 
-Goal: build and publish a working app on camera, then show it remixed without touching the original.
-Every step below was performed on 2026-12-11 in the Studio UI and again by `e2e/studio-workflow.spec.ts`.
+Built by Octane, @OctaneXyz. Narrated product walkthrough, under three minutes.
 
-## Before recording
+The recording uses an isolated local copy of the same application with real CoinGecko data. The landing example is explicitly synthetic. Creator authentication uses an ephemeral demonstration wallet and no transactions. Temporary recording data is removed after the take.
 
-- `.env` has `CG_API_KEY` and `CG_TIER=analyst`. Restart, and check that `/api/market/health` says `healthy` with tier `analyst`. Apps then open on live data.
-- Studio's preview starts on **Synthetic** so editing doesn't spend credits. Switch its **Data** menu to **Live** before recording.
-- Browser window **≥ 1440 px wide** (the Studio toolbar fits one row there). Sign in with a Solana wallet first, so publishing is one click.
-- Open two windows: the main one, and a private window for the "someone else" scenes.
-- Close other tabs, hide bookmarks, zoom 100 %.
+## 00:00 Build your own market tools
 
-## Script
+Foundry is a visual studio for market applications. I built Foundry as a solo project. Start with a market question, connect data and calculations, then publish an interactive app. The landing example is labelled synthetic. Next, I will use live data.
 
-| Time | Screen | Do | Say |
-|---|---|---|---|
-| 0:00–0:15 | Landing `/foundry` | Scroll to first-party apps | "Market dashboards answer someone else's question. FOUNDRY lets you build the one you have, from CoinGecko and Solana data, with no code." |
-| 0:15–0:30 | Scout `/foundry/play/1` | Move a control; open **Data sources & methodology** | "This is a first-party app. Every number says where it came from, when, and how it was calculated." |
-| 0:30–0:45 | Studio → **New blank application** | Drag **Solana trending pools** onto the canvas | "A blank app. I start with Solana trending pools from CoinGecko's on-chain API." |
-| 0:45–1:10 | Logic | Add **Threshold filter**, set field to *liquidity*. Add **Input variable** "Minimum liquidity (USD)", drag its output to the filter's threshold. Add **Aggregate → count** | "Keep pools above a liquidity floor. The floor is an input the viewer controls, wired straight into the calculation. Then count what survives." |
-| 1:10–1:35 | Design | Add a metric (count) and set its **Out of** to a count of all pools; add a slider (set the input to show as **US dollars**), a bar chart of liquidity and a table. Pick an accent | "Components bind to the graph's outputs: eleven of twenty pools, in dollars. The problems panel says the app compiles." |
-| 1:35–1:55 | Preview | Drag the slider from 100k to 650k | "Moving the floor recomputes two nodes, in under a millisecond, with no new API calls. Count, chart and table all follow." |
-| 1:55–2:15 | **Publish…** | Checklist passes → **Publish immutable version** → open the public page | "Publishing validates on the server with the same compiler and freezes this version with a content hash." |
-| 2:15–2:40 | Private window | Paste the URL, move the slider, press **Remix in Studio**, change the metric title, publish | "Someone else opens it, uses it and remixes it. Their copy records its lineage: remix of … v1." |
-| 2:40–2:55 | Original URL | Reload the original | "The original is untouched: same version, same hash. Remixes can't change it." |
-| 2:55–3:00 | `/foundry/solana` | Click the **USDC mint** example (mainnet `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`) | "Creators sign in with Solana, and on-chain data sits next to CoinGecko's. Build the question you actually have." |
+## 00:17 Live CoinGecko data
 
-## If something fails on camera
+Explorer connects to CoinGecko through the server. Here are live Bitcoin and Solana market observations. The preview includes field names, units, retrieval time and provider attribution. The API key stays on the backend, alongside caching and request limits.
 
-- **Live data unavailable:** the app says so with the provider's error and never substitutes fake numbers. Switch the data mode to *Synthetic* and say it is synthetic.
-- **No wallet extension:** publishing needs one. Record publishing from the signed-in window.
-- **Rate-limited:** the app serves the last good data, labelled stale with its age. Say so.
+## 00:33 Start with a working Solana screen
 
-## Claims not to make
+In Studio, I choose the Solana pool starter. This is an editable application, rather than a screenshot or fixed dashboard. I name the project, switch from synthetic data to live, and load Solana pools through CoinGecko's on-chain API.
 
-Do not mention users, revenue, partnerships, or "first platform of its kind". Do not say the data is live unless the
-attribution line shows "Powered by CoinGecko API" with a retrieval time.
+## 00:49 Inspect the calculation graph
+
+Logic shows how the application works. The pool source feeds a liquidity filter. Results are ranked by trading volume, and a separate calculation counts matching pools. Inputs and connections have types. Validation identifies problems before publication.
+
+## 01:05 Edit the interface
+
+Design contains the interface components. I select the table and change its title to Solana pool shortlist. Charts, tables and controls bind to the graph. The same project has Logic, Design and Preview views, so editing keeps the data and interface connected.
+
+## 01:22 Viewer controls drive the results
+
+In Preview, I raise the minimum liquidity. The chart and table follow the threshold. Changing this input recalculates dependent results without making a fresh provider request. Source attribution stays visible. I also save a private account draft, separate from the browser's local copy.
+
+## 01:40 Publish a working version
+
+Publishing runs server validation and creates an immutable version. Creator access uses a Solana wallet message signature. This recording uses an isolated demonstration wallet, without sending a transaction. I open the published app and change the liquidity control as a viewer.
+
+## 01:57 Remix with attribution
+
+Remix opens an editable copy of the published version. I change the title and publish the copy. Foundry records the parent version and creator attribution. The original app keeps its existing version. Published configurations, version history and source context stay inspectable.
+
+## 02:15 Foundry by Octane
+
+Foundry combines live CoinGecko data, Solana creator identity and a visual application editor. Built by Octane, at Octane X Y Z. Try the deployed app, open a starter, and build your own market tool.
+
+## Upload details
+
+Title: Foundry | Build and publish market-data apps with CoinGecko and Solana
+
+Builder: Octane (@OctaneXyz)
+
+Application: https://foundry-standalone.vercel.app/foundry
+
+Source: https://github.com/cybort360/foundry
+
+Upload the MP4 to YouTube, Loom or X with viewing enabled for anyone with the link. Add the resulting URL to the hackathon form.
