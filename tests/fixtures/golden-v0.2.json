@@ -1,0 +1,1296 @@
+{
+ "generatedFrom": "FOUNDRY v0.2.0",
+ "specs": [
+  {
+   "type": "foundry",
+   "title": "Pulse",
+   "description": "Compare market momentum and trading activity across a curated asset universe.",
+   "author": "Foundry Studio",
+   "theme": "mint",
+   "source": "coins",
+   "filters": [],
+   "widgets": [
+    {
+     "kind": "metric",
+     "title": "Tracked assets",
+     "metric": "price",
+     "operation": "count"
+    },
+    {
+     "kind": "metric",
+     "title": "Combined volume",
+     "metric": "volume",
+     "operation": "sum"
+    },
+    {
+     "kind": "chart",
+     "title": "24h momentum",
+     "metric": "change",
+     "operation": "average"
+    },
+    {
+     "kind": "table",
+     "title": "Market overview",
+     "metric": "change",
+     "operation": "average"
+    }
+   ]
+  },
+  {
+   "type": "foundry",
+   "title": "Scout",
+   "description": "Discover Solana pools that meet your liquidity and momentum requirements.",
+   "author": "Foundry Studio",
+   "theme": "amber",
+   "source": "pools",
+   "filters": [
+    {
+     "metric": "liquidity",
+     "op": "gte",
+     "value": 100000
+    },
+    {
+     "metric": "change",
+     "op": "gte",
+     "value": 0
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "metric",
+     "title": "Qualified pools",
+     "metric": "price",
+     "operation": "count"
+    },
+    {
+     "kind": "chart",
+     "title": "Pool liquidity",
+     "metric": "liquidity",
+     "operation": "average"
+    },
+    {
+     "kind": "table",
+     "title": "Qualified markets",
+     "metric": "change",
+     "operation": "average"
+    }
+   ]
+  },
+  {
+   "type": "foundry",
+   "title": "Compare",
+   "description": "Compare price performance and observed market activity in one view.",
+   "author": "Foundry Studio",
+   "theme": "blue",
+   "source": "coins",
+   "filters": [],
+   "widgets": [
+    {
+     "kind": "chart",
+     "title": "Relative 24h returns",
+     "metric": "change",
+     "operation": "average"
+    },
+    {
+     "kind": "chart",
+     "title": "Trading volume",
+     "metric": "volume",
+     "operation": "average"
+    },
+    {
+     "kind": "table",
+     "title": "Comparable assets",
+     "metric": "change",
+     "operation": "average"
+    }
+   ]
+  },
+  {
+   "type": "foundry",
+   "title": "Blank",
+   "description": "d",
+   "author": "a",
+   "theme": "violet",
+   "source": "coins",
+   "filters": [],
+   "widgets": [
+    {
+     "kind": "metric",
+     "title": "Market count",
+     "metric": "price",
+     "operation": "count"
+    }
+   ]
+  },
+  {
+   "type": "foundry",
+   "title": "Every op",
+   "description": "d",
+   "author": "a",
+   "theme": "blue",
+   "source": "pools",
+   "filters": [
+    {
+     "metric": "volume",
+     "op": "lte",
+     "value": 1500000
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "metric",
+     "title": "avg",
+     "metric": "change",
+     "operation": "average"
+    },
+    {
+     "kind": "metric",
+     "title": "sum",
+     "metric": "liquidity",
+     "operation": "sum"
+    },
+    {
+     "kind": "metric",
+     "title": "max",
+     "metric": "price",
+     "operation": "max"
+    },
+    {
+     "kind": "metric",
+     "title": "missing",
+     "metric": "marketCap",
+     "operation": "average"
+    },
+    {
+     "kind": "text",
+     "title": "Some <b>text</b>",
+     "metric": "change",
+     "operation": "average"
+    },
+    {
+     "kind": "chart",
+     "title": "Range chart",
+     "metric": "range",
+     "operation": "average"
+    },
+    {
+     "kind": "table",
+     "title": "t",
+     "metric": "price",
+     "operation": "count"
+    }
+   ]
+  },
+  {
+   "type": "foundry",
+   "title": "Eq filter",
+   "description": "d",
+   "author": "a",
+   "theme": "amber",
+   "source": "coins",
+   "filters": [
+    {
+     "metric": "price",
+     "op": "eq",
+     "value": 160
+    },
+    {
+     "metric": "change",
+     "op": "gte",
+     "value": -100
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "metric",
+     "title": "n",
+     "metric": "price",
+     "operation": "count"
+    },
+    {
+     "kind": "table",
+     "title": "t",
+     "metric": "price",
+     "operation": "count"
+    }
+   ]
+  },
+  {
+   "type": "foundry",
+   "title": "Empty",
+   "description": "d",
+   "author": "a",
+   "theme": "mint",
+   "source": "coins",
+   "filters": [
+    {
+     "metric": "liquidity",
+     "op": "gte",
+     "value": 0
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "metric",
+     "title": "n",
+     "metric": "price",
+     "operation": "count"
+    },
+    {
+     "kind": "metric",
+     "title": "avg",
+     "metric": "price",
+     "operation": "average"
+    },
+    {
+     "kind": "chart",
+     "title": "c",
+     "metric": "change",
+     "operation": "average"
+    },
+    {
+     "kind": "table",
+     "title": "t",
+     "metric": "price",
+     "operation": "count"
+    }
+   ]
+  }
+ ],
+ "snapshots": {
+  "coins:normal": {
+   "source": "coins",
+   "mode": "demo",
+   "scenario": "normal",
+   "asOf": null,
+   "provider": "Synthetic fixture — not CoinGecko",
+   "rows": [
+    {
+     "id": "solana",
+     "name": "SOL",
+     "price": 160,
+     "change": 4.2,
+     "volume": 3300000000,
+     "marketCap": 78000000000,
+     "range": 6.2,
+     "liquidity": null
+    },
+    {
+     "id": "bitcoin",
+     "name": "BTC",
+     "price": 95000,
+     "change": -1.2,
+     "volume": 35000000000,
+     "marketCap": 1900000000000,
+     "range": 3.2,
+     "liquidity": null
+    },
+    {
+     "id": "ethereum",
+     "name": "ETH",
+     "price": 3400,
+     "change": 2.5,
+     "volume": 18000000000,
+     "marketCap": 400000000000,
+     "range": 4.5,
+     "liquidity": null
+    },
+    {
+     "id": "bonk",
+     "name": "BONK",
+     "price": 0.000025,
+     "change": 12.1,
+     "volume": 280000000,
+     "marketCap": 1800000000,
+     "range": 14.1,
+     "liquidity": null
+    },
+    {
+     "id": "jupiter-exchange-solana",
+     "name": "JUP",
+     "price": 0.72,
+     "change": 3.4,
+     "volume": 95000000,
+     "marketCap": 1000000000,
+     "range": 5.4,
+     "liquidity": null
+    },
+    {
+     "id": "dogwifcoin",
+     "name": "WIF",
+     "price": 1.8,
+     "change": -6.4,
+     "volume": 130000000,
+     "marketCap": 1800000000,
+     "range": 8.4,
+     "liquidity": null
+    }
+   ]
+  },
+  "coins:storm": {
+   "source": "coins",
+   "mode": "demo",
+   "scenario": "storm",
+   "asOf": null,
+   "provider": "Synthetic fixture — not CoinGecko",
+   "rows": [
+    {
+     "id": "solana",
+     "name": "SOL",
+     "price": 160,
+     "change": 10.920000000000002,
+     "volume": 8580000000,
+     "marketCap": 78000000000,
+     "range": 12.920000000000002,
+     "liquidity": null
+    },
+    {
+     "id": "bitcoin",
+     "name": "BTC",
+     "price": 95000,
+     "change": -3.12,
+     "volume": 91000000000,
+     "marketCap": 1900000000000,
+     "range": 5.12,
+     "liquidity": null
+    },
+    {
+     "id": "ethereum",
+     "name": "ETH",
+     "price": 3400,
+     "change": 6.5,
+     "volume": 46800000000,
+     "marketCap": 400000000000,
+     "range": 8.5,
+     "liquidity": null
+    },
+    {
+     "id": "bonk",
+     "name": "BONK",
+     "price": 0.000025,
+     "change": 31.46,
+     "volume": 728000000,
+     "marketCap": 1800000000,
+     "range": 33.46,
+     "liquidity": null
+    },
+    {
+     "id": "jupiter-exchange-solana",
+     "name": "JUP",
+     "price": 0.72,
+     "change": 8.84,
+     "volume": 247000000,
+     "marketCap": 1000000000,
+     "range": 10.84,
+     "liquidity": null
+    },
+    {
+     "id": "dogwifcoin",
+     "name": "WIF",
+     "price": 1.8,
+     "change": -16.64,
+     "volume": 338000000,
+     "marketCap": 1800000000,
+     "range": 18.64,
+     "liquidity": null
+    }
+   ]
+  },
+  "coins:quiet": {
+   "source": "coins",
+   "mode": "demo",
+   "scenario": "quiet",
+   "asOf": null,
+   "provider": "Synthetic fixture — not CoinGecko",
+   "rows": [
+    {
+     "id": "solana",
+     "name": "SOL",
+     "price": 160,
+     "change": 1.26,
+     "volume": 990000000,
+     "marketCap": 78000000000,
+     "range": 3.26,
+     "liquidity": null
+    },
+    {
+     "id": "bitcoin",
+     "name": "BTC",
+     "price": 95000,
+     "change": -0.36,
+     "volume": 10500000000,
+     "marketCap": 1900000000000,
+     "range": 2.36,
+     "liquidity": null
+    },
+    {
+     "id": "ethereum",
+     "name": "ETH",
+     "price": 3400,
+     "change": 0.75,
+     "volume": 5400000000,
+     "marketCap": 400000000000,
+     "range": 2.75,
+     "liquidity": null
+    },
+    {
+     "id": "bonk",
+     "name": "BONK",
+     "price": 0.000025,
+     "change": 3.63,
+     "volume": 84000000,
+     "marketCap": 1800000000,
+     "range": 5.63,
+     "liquidity": null
+    },
+    {
+     "id": "jupiter-exchange-solana",
+     "name": "JUP",
+     "price": 0.72,
+     "change": 1.02,
+     "volume": 28500000,
+     "marketCap": 1000000000,
+     "range": 3.02,
+     "liquidity": null
+    },
+    {
+     "id": "dogwifcoin",
+     "name": "WIF",
+     "price": 1.8,
+     "change": -1.92,
+     "volume": 39000000,
+     "marketCap": 1800000000,
+     "range": 3.92,
+     "liquidity": null
+    }
+   ]
+  },
+  "pools:normal": {
+   "source": "pools",
+   "mode": "demo",
+   "scenario": "normal",
+   "asOf": null,
+   "provider": "Synthetic fixture — not CoinGecko",
+   "rows": [
+    {
+     "id": "demo-pool-0",
+     "name": "SOL / USDC",
+     "price": 25.23,
+     "change": -5.88499891012907,
+     "volume": 1154562,
+     "liquidity": 200299,
+     "marketCap": null,
+     "range": null
+    },
+    {
+     "id": "demo-pool-1",
+     "name": "BONK / SOL",
+     "price": 37.57,
+     "change": -7.38406628370285,
+     "volume": 894563,
+     "liquidity": 106614,
+     "marketCap": null,
+     "range": null
+    },
+    {
+     "id": "demo-pool-2",
+     "name": "JUP / USDC",
+     "price": 87.38,
+     "change": 15.871222607791424,
+     "volume": 1706405,
+     "liquidity": 449709,
+     "marketCap": null,
+     "range": null
+    },
+    {
+     "id": "demo-pool-3",
+     "name": "WIF / SOL",
+     "price": 64.2,
+     "change": 12.674948498606682,
+     "volume": 1192940,
+     "liquidity": 81675,
+     "marketCap": null,
+     "range": null
+    },
+    {
+     "id": "demo-pool-4",
+     "name": "DEMO / SOL",
+     "price": 14.02,
+     "change": 14.802118636667728,
+     "volume": 1849111,
+     "liquidity": 800522,
+     "marketCap": null,
+     "range": null
+    },
+    {
+     "id": "demo-pool-5",
+     "name": "ORBIT / SOL",
+     "price": 55.05,
+     "change": -3.6676027476787567,
+     "volume": 1100171,
+     "liquidity": 233070,
+     "marketCap": null,
+     "range": null
+    }
+   ]
+  },
+  "pools:storm": {
+   "source": "pools",
+   "mode": "demo",
+   "scenario": "storm",
+   "asOf": null,
+   "provider": "Synthetic fixture — not CoinGecko",
+   "rows": [
+    {
+     "id": "demo-pool-0",
+     "name": "SOL / USDC",
+     "price": 25.23,
+     "change": -15.300997166335582,
+     "volume": 3001862,
+     "liquidity": 77038,
+     "marketCap": null,
+     "range": null
+    },
+    {
+     "id": "demo-pool-1",
+     "name": "BONK / SOL",
+     "price": 37.57,
+     "change": -19.19857233762741,
+     "volume": 2325863,
+     "liquidity": 41005,
+     "marketCap": null,
+     "range": null
+    },
+    {
+     "id": "demo-pool-2",
+     "name": "JUP / USDC",
+     "price": 87.38,
+     "change": 41.265178780257706,
+     "volume": 4436654,
+     "liquidity": 172965,
+     "marketCap": null,
+     "range": null
+    },
+    {
+     "id": "demo-pool-3",
+     "name": "WIF / SOL",
+     "price": 64.2,
+     "change": 32.95486609637737,
+     "volume": 3101643,
+     "liquidity": 31414,
+     "marketCap": null,
+     "range": null
+    },
+    {
+     "id": "demo-pool-4",
+     "name": "DEMO / SOL",
+     "price": 14.02,
+     "change": 38.485508455336095,
+     "volume": 4807688,
+     "liquidity": 307893,
+     "marketCap": null,
+     "range": null
+    },
+    {
+     "id": "demo-pool-5",
+     "name": "ORBIT / SOL",
+     "price": 55.05,
+     "change": -9.535767143964767,
+     "volume": 2860444,
+     "liquidity": 89642,
+     "marketCap": null,
+     "range": null
+    }
+   ]
+  },
+  "pools:quiet": {
+   "source": "pools",
+   "mode": "demo",
+   "scenario": "quiet",
+   "asOf": null,
+   "provider": "Synthetic fixture — not CoinGecko",
+   "rows": [
+    {
+     "id": "demo-pool-0",
+     "name": "SOL / USDC",
+     "price": 25.23,
+     "change": -1.7654996730387211,
+     "volume": 346369,
+     "liquidity": 667663,
+     "marketCap": null,
+     "range": null
+    },
+    {
+     "id": "demo-pool-1",
+     "name": "BONK / SOL",
+     "price": 37.57,
+     "change": -2.215219885110855,
+     "volume": 268369,
+     "liquidity": 355380,
+     "marketCap": null,
+     "range": null
+    },
+    {
+     "id": "demo-pool-2",
+     "name": "JUP / USDC",
+     "price": 87.38,
+     "change": 4.761366782337427,
+     "volume": 511922,
+     "liquidity": 1499030,
+     "marketCap": null,
+     "range": null
+    },
+    {
+     "id": "demo-pool-3",
+     "name": "WIF / SOL",
+     "price": 64.2,
+     "change": 3.8024845495820045,
+     "volume": 357882,
+     "liquidity": 272250,
+     "marketCap": null,
+     "range": null
+    },
+    {
+     "id": "demo-pool-4",
+     "name": "DEMO / SOL",
+     "price": 14.02,
+     "change": 4.440635591000318,
+     "volume": 554733,
+     "liquidity": 2668407,
+     "marketCap": null,
+     "range": null
+    },
+    {
+     "id": "demo-pool-5",
+     "name": "ORBIT / SOL",
+     "price": 55.05,
+     "change": -1.100280824303627,
+     "volume": 330051,
+     "liquidity": 776900,
+     "marketCap": null,
+     "range": null
+    }
+   ]
+  }
+ },
+ "validated": [
+  {
+   "type": "foundry",
+   "title": "Pulse",
+   "description": "Compare market momentum and trading activity across a curated asset universe.",
+   "author": "Foundry Studio",
+   "theme": "mint",
+   "source": "coins",
+   "filters": [],
+   "widgets": [
+    {
+     "kind": "metric",
+     "title": "Tracked assets",
+     "metric": "price",
+     "operation": "count"
+    },
+    {
+     "kind": "metric",
+     "title": "Combined volume",
+     "metric": "volume",
+     "operation": "sum"
+    },
+    {
+     "kind": "chart",
+     "title": "24h momentum",
+     "metric": "change",
+     "operation": "average"
+    },
+    {
+     "kind": "table",
+     "title": "Market overview",
+     "metric": "change",
+     "operation": "average"
+    }
+   ]
+  },
+  {
+   "type": "foundry",
+   "title": "Scout",
+   "description": "Discover Solana pools that meet your liquidity and momentum requirements.",
+   "author": "Foundry Studio",
+   "theme": "amber",
+   "source": "pools",
+   "filters": [
+    {
+     "metric": "liquidity",
+     "op": "gte",
+     "value": 100000
+    },
+    {
+     "metric": "change",
+     "op": "gte",
+     "value": 0
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "metric",
+     "title": "Qualified pools",
+     "metric": "price",
+     "operation": "count"
+    },
+    {
+     "kind": "chart",
+     "title": "Pool liquidity",
+     "metric": "liquidity",
+     "operation": "average"
+    },
+    {
+     "kind": "table",
+     "title": "Qualified markets",
+     "metric": "change",
+     "operation": "average"
+    }
+   ]
+  },
+  {
+   "type": "foundry",
+   "title": "Compare",
+   "description": "Compare price performance and observed market activity in one view.",
+   "author": "Foundry Studio",
+   "theme": "blue",
+   "source": "coins",
+   "filters": [],
+   "widgets": [
+    {
+     "kind": "chart",
+     "title": "Relative 24h returns",
+     "metric": "change",
+     "operation": "average"
+    },
+    {
+     "kind": "chart",
+     "title": "Trading volume",
+     "metric": "volume",
+     "operation": "average"
+    },
+    {
+     "kind": "table",
+     "title": "Comparable assets",
+     "metric": "change",
+     "operation": "average"
+    }
+   ]
+  },
+  {
+   "type": "foundry",
+   "title": "Blank",
+   "description": "d",
+   "author": "a",
+   "theme": "violet",
+   "source": "coins",
+   "filters": [],
+   "widgets": [
+    {
+     "kind": "metric",
+     "title": "Market count",
+     "metric": "price",
+     "operation": "count"
+    }
+   ]
+  },
+  {
+   "type": "foundry",
+   "title": "Every op",
+   "description": "d",
+   "author": "a",
+   "theme": "blue",
+   "source": "pools",
+   "filters": [
+    {
+     "metric": "volume",
+     "op": "lte",
+     "value": 1500000
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "metric",
+     "title": "avg",
+     "metric": "change",
+     "operation": "average"
+    },
+    {
+     "kind": "metric",
+     "title": "sum",
+     "metric": "liquidity",
+     "operation": "sum"
+    },
+    {
+     "kind": "metric",
+     "title": "max",
+     "metric": "price",
+     "operation": "max"
+    },
+    {
+     "kind": "metric",
+     "title": "missing",
+     "metric": "marketCap",
+     "operation": "average"
+    },
+    {
+     "kind": "text",
+     "title": "Some <b>text</b>",
+     "metric": "change",
+     "operation": "average"
+    },
+    {
+     "kind": "chart",
+     "title": "Range chart",
+     "metric": "range",
+     "operation": "average"
+    },
+    {
+     "kind": "table",
+     "title": "t",
+     "metric": "price",
+     "operation": "count"
+    }
+   ]
+  },
+  {
+   "type": "foundry",
+   "title": "Eq filter",
+   "description": "d",
+   "author": "a",
+   "theme": "amber",
+   "source": "coins",
+   "filters": [
+    {
+     "metric": "price",
+     "op": "eq",
+     "value": 160
+    },
+    {
+     "metric": "change",
+     "op": "gte",
+     "value": -100
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "metric",
+     "title": "n",
+     "metric": "price",
+     "operation": "count"
+    },
+    {
+     "kind": "table",
+     "title": "t",
+     "metric": "price",
+     "operation": "count"
+    }
+   ]
+  },
+  {
+   "type": "foundry",
+   "title": "Empty",
+   "description": "d",
+   "author": "a",
+   "theme": "mint",
+   "source": "coins",
+   "filters": [
+    {
+     "metric": "liquidity",
+     "op": "gte",
+     "value": 0
+    }
+   ],
+   "widgets": [
+    {
+     "kind": "metric",
+     "title": "n",
+     "metric": "price",
+     "operation": "count"
+    },
+    {
+     "kind": "metric",
+     "title": "avg",
+     "metric": "price",
+     "operation": "average"
+    },
+    {
+     "kind": "chart",
+     "title": "c",
+     "metric": "change",
+     "operation": "average"
+    },
+    {
+     "kind": "table",
+     "title": "t",
+     "metric": "price",
+     "operation": "count"
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "spec": 0,
+   "scenario": "normal",
+   "html": "<div class=\"appgrid\"><section class=\"panel \"><h3>Tracked assets</h3><div style=\"margin-top:12px\"><div class=\"metric\">6</div><small>count · Price</small></div></section><section class=\"panel \"><h3>Combined volume</h3><div style=\"margin-top:12px\"><div class=\"metric\">$56.81B</div><small>sum · 24h volume</small></div></section><section class=\"panel wide\"><h3>24h momentum</h3><div style=\"margin-top:12px\"><div class=\"chartrow\"><span>SOL</span><div class=\"track\"><div class=\"bar \" style=\"width:34.710743801652896%\"></div></div><span>4.20%</span></div><div class=\"chartrow\"><span>BTC</span><div class=\"track\"><div class=\"bar negative\" style=\"width:9.917355371900827%\"></div></div><span>-1.20%</span></div><div class=\"chartrow\"><span>ETH</span><div class=\"track\"><div class=\"bar \" style=\"width:20.66115702479339%\"></div></div><span>2.50%</span></div><div class=\"chartrow\"><span>BONK</span><div class=\"track\"><div class=\"bar \" style=\"width:100%\"></div></div><span>12.10%</span></div><div class=\"chartrow\"><span>JUP</span><div class=\"track\"><div class=\"bar \" style=\"width:28.09917355371901%\"></div></div><span>3.40%</span></div><div class=\"chartrow\"><span>WIF</span><div class=\"track\"><div class=\"bar negative\" style=\"width:52.892561983471076%\"></div></div><span>-6.40%</span></div></div></section><section class=\"panel wide\"><h3>Market overview</h3><div style=\"margin-top:12px\"><div class=\"tablewrap\"><table><thead><tr><th>Market</th><th>Price</th><th>24h change</th><th>Volume</th><th>Liquidity</th></tr></thead><tbody><tr><td>SOL</td><td>$160</td><td class=\"good\">4.20%</td><td>$3.3B</td><td>—</td></tr><tr><td>BTC</td><td>$95,000</td><td class=\"bad\">-1.20%</td><td>$35B</td><td>—</td></tr><tr><td>ETH</td><td>$3,400</td><td class=\"good\">2.50%</td><td>$18B</td><td>—</td></tr><tr><td>BONK</td><td>$0.000025</td><td class=\"good\">12.10%</td><td>$280M</td><td>—</td></tr><tr><td>JUP</td><td>$0.72</td><td class=\"good\">3.40%</td><td>$95M</td><td>—</td></tr><tr><td>WIF</td><td>$1.8</td><td class=\"bad\">-6.40%</td><td>$130M</td><td>—</td></tr></tbody></table></div></div></section></div><div class=\"foot\">6 of 6 markets match · Synthetic fixture — not CoinGecko · Missing values shown as —.</div>",
+   "matched": [
+    "solana",
+    "bitcoin",
+    "ethereum",
+    "bonk",
+    "jupiter-exchange-solana",
+    "dogwifcoin"
+   ],
+   "values": [
+    6,
+    56805000000,
+    null,
+    null
+   ]
+  },
+  {
+   "spec": 0,
+   "scenario": "storm",
+   "html": "<div class=\"appgrid\"><section class=\"panel \"><h3>Tracked assets</h3><div style=\"margin-top:12px\"><div class=\"metric\">6</div><small>count · Price</small></div></section><section class=\"panel \"><h3>Combined volume</h3><div style=\"margin-top:12px\"><div class=\"metric\">$147.69B</div><small>sum · 24h volume</small></div></section><section class=\"panel wide\"><h3>24h momentum</h3><div style=\"margin-top:12px\"><div class=\"chartrow\"><span>SOL</span><div class=\"track\"><div class=\"bar \" style=\"width:34.710743801652896%\"></div></div><span>10.92%</span></div><div class=\"chartrow\"><span>BTC</span><div class=\"track\"><div class=\"bar negative\" style=\"width:9.917355371900827%\"></div></div><span>-3.12%</span></div><div class=\"chartrow\"><span>ETH</span><div class=\"track\"><div class=\"bar \" style=\"width:20.66115702479339%\"></div></div><span>6.50%</span></div><div class=\"chartrow\"><span>BONK</span><div class=\"track\"><div class=\"bar \" style=\"width:100%\"></div></div><span>31.46%</span></div><div class=\"chartrow\"><span>JUP</span><div class=\"track\"><div class=\"bar \" style=\"width:28.09917355371901%\"></div></div><span>8.84%</span></div><div class=\"chartrow\"><span>WIF</span><div class=\"track\"><div class=\"bar negative\" style=\"width:52.892561983471076%\"></div></div><span>-16.64%</span></div></div></section><section class=\"panel wide\"><h3>Market overview</h3><div style=\"margin-top:12px\"><div class=\"tablewrap\"><table><thead><tr><th>Market</th><th>Price</th><th>24h change</th><th>Volume</th><th>Liquidity</th></tr></thead><tbody><tr><td>SOL</td><td>$160</td><td class=\"good\">10.92%</td><td>$8.58B</td><td>—</td></tr><tr><td>BTC</td><td>$95,000</td><td class=\"bad\">-3.12%</td><td>$91B</td><td>—</td></tr><tr><td>ETH</td><td>$3,400</td><td class=\"good\">6.50%</td><td>$46.8B</td><td>—</td></tr><tr><td>BONK</td><td>$0.000025</td><td class=\"good\">31.46%</td><td>$728M</td><td>—</td></tr><tr><td>JUP</td><td>$0.72</td><td class=\"good\">8.84%</td><td>$247M</td><td>—</td></tr><tr><td>WIF</td><td>$1.8</td><td class=\"bad\">-16.64%</td><td>$338M</td><td>—</td></tr></tbody></table></div></div></section></div><div class=\"foot\">6 of 6 markets match · Synthetic fixture — not CoinGecko · Missing values shown as —.</div>",
+   "matched": [
+    "solana",
+    "bitcoin",
+    "ethereum",
+    "bonk",
+    "jupiter-exchange-solana",
+    "dogwifcoin"
+   ],
+   "values": [
+    6,
+    147693000000,
+    null,
+    null
+   ]
+  },
+  {
+   "spec": 0,
+   "scenario": "quiet",
+   "html": "<div class=\"appgrid\"><section class=\"panel \"><h3>Tracked assets</h3><div style=\"margin-top:12px\"><div class=\"metric\">6</div><small>count · Price</small></div></section><section class=\"panel \"><h3>Combined volume</h3><div style=\"margin-top:12px\"><div class=\"metric\">$17.04B</div><small>sum · 24h volume</small></div></section><section class=\"panel wide\"><h3>24h momentum</h3><div style=\"margin-top:12px\"><div class=\"chartrow\"><span>SOL</span><div class=\"track\"><div class=\"bar \" style=\"width:34.710743801652896%\"></div></div><span>1.26%</span></div><div class=\"chartrow\"><span>BTC</span><div class=\"track\"><div class=\"bar negative\" style=\"width:9.917355371900827%\"></div></div><span>-0.36%</span></div><div class=\"chartrow\"><span>ETH</span><div class=\"track\"><div class=\"bar \" style=\"width:20.66115702479339%\"></div></div><span>0.75%</span></div><div class=\"chartrow\"><span>BONK</span><div class=\"track\"><div class=\"bar \" style=\"width:100%\"></div></div><span>3.63%</span></div><div class=\"chartrow\"><span>JUP</span><div class=\"track\"><div class=\"bar \" style=\"width:28.09917355371901%\"></div></div><span>1.02%</span></div><div class=\"chartrow\"><span>WIF</span><div class=\"track\"><div class=\"bar negative\" style=\"width:52.892561983471076%\"></div></div><span>-1.92%</span></div></div></section><section class=\"panel wide\"><h3>Market overview</h3><div style=\"margin-top:12px\"><div class=\"tablewrap\"><table><thead><tr><th>Market</th><th>Price</th><th>24h change</th><th>Volume</th><th>Liquidity</th></tr></thead><tbody><tr><td>SOL</td><td>$160</td><td class=\"good\">1.26%</td><td>$990M</td><td>—</td></tr><tr><td>BTC</td><td>$95,000</td><td class=\"bad\">-0.36%</td><td>$10.5B</td><td>—</td></tr><tr><td>ETH</td><td>$3,400</td><td class=\"good\">0.75%</td><td>$5.4B</td><td>—</td></tr><tr><td>BONK</td><td>$0.000025</td><td class=\"good\">3.63%</td><td>$84M</td><td>—</td></tr><tr><td>JUP</td><td>$0.72</td><td class=\"good\">1.02%</td><td>$28.5M</td><td>—</td></tr><tr><td>WIF</td><td>$1.8</td><td class=\"bad\">-1.92%</td><td>$39M</td><td>—</td></tr></tbody></table></div></div></section></div><div class=\"foot\">6 of 6 markets match · Synthetic fixture — not CoinGecko · Missing values shown as —.</div>",
+   "matched": [
+    "solana",
+    "bitcoin",
+    "ethereum",
+    "bonk",
+    "jupiter-exchange-solana",
+    "dogwifcoin"
+   ],
+   "values": [
+    6,
+    17041500000,
+    null,
+    null
+   ]
+  },
+  {
+   "spec": 1,
+   "scenario": "normal",
+   "html": "<div class=\"appgrid\"><section class=\"panel \"><h3>Qualified pools</h3><div style=\"margin-top:12px\"><div class=\"metric\">2</div><small>count · Price</small></div></section><section class=\"panel wide\"><h3>Pool liquidity</h3><div style=\"margin-top:12px\"><div class=\"chartrow\"><span>JUP / USDC</span><div class=\"track\"><div class=\"bar \" style=\"width:56.17696952738338%\"></div></div><span>$449,709</span></div><div class=\"chartrow\"><span>DEMO / SOL</span><div class=\"track\"><div class=\"bar \" style=\"width:100%\"></div></div><span>$800,522</span></div></div></section><section class=\"panel wide\"><h3>Qualified markets</h3><div style=\"margin-top:12px\"><div class=\"tablewrap\"><table><thead><tr><th>Market</th><th>Price</th><th>24h change</th><th>Volume</th><th>Liquidity</th></tr></thead><tbody><tr><td>JUP / USDC</td><td>$87.38</td><td class=\"good\">15.87%</td><td>$1.71M</td><td>$449,709</td></tr><tr><td>DEMO / SOL</td><td>$14.02</td><td class=\"good\">14.80%</td><td>$1.85M</td><td>$800,522</td></tr></tbody></table></div></div></section></div><div class=\"foot\">2 of 6 markets match · Synthetic fixture — not CoinGecko · Missing values shown as —.</div>",
+   "matched": [
+    "demo-pool-2",
+    "demo-pool-4"
+   ],
+   "values": [
+    2,
+    null,
+    null
+   ]
+  },
+  {
+   "spec": 1,
+   "scenario": "storm",
+   "html": "<div class=\"appgrid\"><section class=\"panel \"><h3>Qualified pools</h3><div style=\"margin-top:12px\"><div class=\"metric\">2</div><small>count · Price</small></div></section><section class=\"panel wide\"><h3>Pool liquidity</h3><div style=\"margin-top:12px\"><div class=\"chartrow\"><span>JUP / USDC</span><div class=\"track\"><div class=\"bar \" style=\"width:56.176983562471385%\"></div></div><span>$172,965</span></div><div class=\"chartrow\"><span>DEMO / SOL</span><div class=\"track\"><div class=\"bar \" style=\"width:100%\"></div></div><span>$307,893</span></div></div></section><section class=\"panel wide\"><h3>Qualified markets</h3><div style=\"margin-top:12px\"><div class=\"tablewrap\"><table><thead><tr><th>Market</th><th>Price</th><th>24h change</th><th>Volume</th><th>Liquidity</th></tr></thead><tbody><tr><td>JUP / USDC</td><td>$87.38</td><td class=\"good\">41.27%</td><td>$4.44M</td><td>$172,965</td></tr><tr><td>DEMO / SOL</td><td>$14.02</td><td class=\"good\">38.49%</td><td>$4.81M</td><td>$307,893</td></tr></tbody></table></div></div></section></div><div class=\"foot\">2 of 6 markets match · Synthetic fixture — not CoinGecko · Missing values shown as —.</div>",
+   "matched": [
+    "demo-pool-2",
+    "demo-pool-4"
+   ],
+   "values": [
+    2,
+    null,
+    null
+   ]
+  },
+  {
+   "spec": 1,
+   "scenario": "quiet",
+   "html": "<div class=\"appgrid\"><section class=\"panel \"><h3>Qualified pools</h3><div style=\"margin-top:12px\"><div class=\"metric\">3</div><small>count · Price</small></div></section><section class=\"panel wide\"><h3>Pool liquidity</h3><div style=\"margin-top:12px\"><div class=\"chartrow\"><span>JUP / USDC</span><div class=\"track\"><div class=\"bar \" style=\"width:56.176962509842014%\"></div></div><span>$1.5M</span></div><div class=\"chartrow\"><span>WIF / SOL</span><div class=\"track\"><div class=\"bar \" style=\"width:10.2027164521754%\"></div></div><span>$272,250</span></div><div class=\"chartrow\"><span>DEMO / SOL</span><div class=\"track\"><div class=\"bar \" style=\"width:100%\"></div></div><span>$2.67M</span></div></div></section><section class=\"panel wide\"><h3>Qualified markets</h3><div style=\"margin-top:12px\"><div class=\"tablewrap\"><table><thead><tr><th>Market</th><th>Price</th><th>24h change</th><th>Volume</th><th>Liquidity</th></tr></thead><tbody><tr><td>JUP / USDC</td><td>$87.38</td><td class=\"good\">4.76%</td><td>$511,922</td><td>$1.5M</td></tr><tr><td>WIF / SOL</td><td>$64.2</td><td class=\"good\">3.80%</td><td>$357,882</td><td>$272,250</td></tr><tr><td>DEMO / SOL</td><td>$14.02</td><td class=\"good\">4.44%</td><td>$554,733</td><td>$2.67M</td></tr></tbody></table></div></div></section></div><div class=\"foot\">3 of 6 markets match · Synthetic fixture — not CoinGecko · Missing values shown as —.</div>",
+   "matched": [
+    "demo-pool-2",
+    "demo-pool-3",
+    "demo-pool-4"
+   ],
+   "values": [
+    3,
+    null,
+    null
+   ]
+  },
+  {
+   "spec": 2,
+   "scenario": "normal",
+   "html": "<div class=\"appgrid\"><section class=\"panel wide\"><h3>Relative 24h returns</h3><div style=\"margin-top:12px\"><div class=\"chartrow\"><span>SOL</span><div class=\"track\"><div class=\"bar \" style=\"width:34.710743801652896%\"></div></div><span>4.20%</span></div><div class=\"chartrow\"><span>BTC</span><div class=\"track\"><div class=\"bar negative\" style=\"width:9.917355371900827%\"></div></div><span>-1.20%</span></div><div class=\"chartrow\"><span>ETH</span><div class=\"track\"><div class=\"bar \" style=\"width:20.66115702479339%\"></div></div><span>2.50%</span></div><div class=\"chartrow\"><span>BONK</span><div class=\"track\"><div class=\"bar \" style=\"width:100%\"></div></div><span>12.10%</span></div><div class=\"chartrow\"><span>JUP</span><div class=\"track\"><div class=\"bar \" style=\"width:28.09917355371901%\"></div></div><span>3.40%</span></div><div class=\"chartrow\"><span>WIF</span><div class=\"track\"><div class=\"bar negative\" style=\"width:52.892561983471076%\"></div></div><span>-6.40%</span></div></div></section><section class=\"panel wide\"><h3>Trading volume</h3><div style=\"margin-top:12px\"><div class=\"chartrow\"><span>SOL</span><div class=\"track\"><div class=\"bar \" style=\"width:9.428571428571429%\"></div></div><span>$3.3B</span></div><div class=\"chartrow\"><span>BTC</span><div class=\"track\"><div class=\"bar \" style=\"width:100%\"></div></div><span>$35B</span></div><div class=\"chartrow\"><span>ETH</span><div class=\"track\"><div class=\"bar \" style=\"width:51.42857142857142%\"></div></div><span>$18B</span></div><div class=\"chartrow\"><span>BONK</span><div class=\"track\"><div class=\"bar \" style=\"width:0.8%\"></div></div><span>$280M</span></div><div class=\"chartrow\"><span>JUP</span><div class=\"track\"><div class=\"bar \" style=\"width:0.2714285714285714%\"></div></div><span>$95M</span></div><div class=\"chartrow\"><span>WIF</span><div class=\"track\"><div class=\"bar \" style=\"width:0.37142857142857144%\"></div></div><span>$130M</span></div></div></section><section class=\"panel wide\"><h3>Comparable assets</h3><div style=\"margin-top:12px\"><div class=\"tablewrap\"><table><thead><tr><th>Market</th><th>Price</th><th>24h change</th><th>Volume</th><th>Liquidity</th></tr></thead><tbody><tr><td>SOL</td><td>$160</td><td class=\"good\">4.20%</td><td>$3.3B</td><td>—</td></tr><tr><td>BTC</td><td>$95,000</td><td class=\"bad\">-1.20%</td><td>$35B</td><td>—</td></tr><tr><td>ETH</td><td>$3,400</td><td class=\"good\">2.50%</td><td>$18B</td><td>—</td></tr><tr><td>BONK</td><td>$0.000025</td><td class=\"good\">12.10%</td><td>$280M</td><td>—</td></tr><tr><td>JUP</td><td>$0.72</td><td class=\"good\">3.40%</td><td>$95M</td><td>—</td></tr><tr><td>WIF</td><td>$1.8</td><td class=\"bad\">-6.40%</td><td>$130M</td><td>—</td></tr></tbody></table></div></div></section></div><div class=\"foot\">6 of 6 markets match · Synthetic fixture — not CoinGecko · Missing values shown as —.</div>",
+   "matched": [
+    "solana",
+    "bitcoin",
+    "ethereum",
+    "bonk",
+    "jupiter-exchange-solana",
+    "dogwifcoin"
+   ],
+   "values": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "spec": 2,
+   "scenario": "storm",
+   "html": "<div class=\"appgrid\"><section class=\"panel wide\"><h3>Relative 24h returns</h3><div style=\"margin-top:12px\"><div class=\"chartrow\"><span>SOL</span><div class=\"track\"><div class=\"bar \" style=\"width:34.710743801652896%\"></div></div><span>10.92%</span></div><div class=\"chartrow\"><span>BTC</span><div class=\"track\"><div class=\"bar negative\" style=\"width:9.917355371900827%\"></div></div><span>-3.12%</span></div><div class=\"chartrow\"><span>ETH</span><div class=\"track\"><div class=\"bar \" style=\"width:20.66115702479339%\"></div></div><span>6.50%</span></div><div class=\"chartrow\"><span>BONK</span><div class=\"track\"><div class=\"bar \" style=\"width:100%\"></div></div><span>31.46%</span></div><div class=\"chartrow\"><span>JUP</span><div class=\"track\"><div class=\"bar \" style=\"width:28.09917355371901%\"></div></div><span>8.84%</span></div><div class=\"chartrow\"><span>WIF</span><div class=\"track\"><div class=\"bar negative\" style=\"width:52.892561983471076%\"></div></div><span>-16.64%</span></div></div></section><section class=\"panel wide\"><h3>Trading volume</h3><div style=\"margin-top:12px\"><div class=\"chartrow\"><span>SOL</span><div class=\"track\"><div class=\"bar \" style=\"width:9.428571428571429%\"></div></div><span>$8.58B</span></div><div class=\"chartrow\"><span>BTC</span><div class=\"track\"><div class=\"bar \" style=\"width:100%\"></div></div><span>$91B</span></div><div class=\"chartrow\"><span>ETH</span><div class=\"track\"><div class=\"bar \" style=\"width:51.42857142857142%\"></div></div><span>$46.8B</span></div><div class=\"chartrow\"><span>BONK</span><div class=\"track\"><div class=\"bar \" style=\"width:0.8%\"></div></div><span>$728M</span></div><div class=\"chartrow\"><span>JUP</span><div class=\"track\"><div class=\"bar \" style=\"width:0.2714285714285714%\"></div></div><span>$247M</span></div><div class=\"chartrow\"><span>WIF</span><div class=\"track\"><div class=\"bar \" style=\"width:0.37142857142857144%\"></div></div><span>$338M</span></div></div></section><section class=\"panel wide\"><h3>Comparable assets</h3><div style=\"margin-top:12px\"><div class=\"tablewrap\"><table><thead><tr><th>Market</th><th>Price</th><th>24h change</th><th>Volume</th><th>Liquidity</th></tr></thead><tbody><tr><td>SOL</td><td>$160</td><td class=\"good\">10.92%</td><td>$8.58B</td><td>—</td></tr><tr><td>BTC</td><td>$95,000</td><td class=\"bad\">-3.12%</td><td>$91B</td><td>—</td></tr><tr><td>ETH</td><td>$3,400</td><td class=\"good\">6.50%</td><td>$46.8B</td><td>—</td></tr><tr><td>BONK</td><td>$0.000025</td><td class=\"good\">31.46%</td><td>$728M</td><td>—</td></tr><tr><td>JUP</td><td>$0.72</td><td class=\"good\">8.84%</td><td>$247M</td><td>—</td></tr><tr><td>WIF</td><td>$1.8</td><td class=\"bad\">-16.64%</td><td>$338M</td><td>—</td></tr></tbody></table></div></div></section></div><div class=\"foot\">6 of 6 markets match · Synthetic fixture — not CoinGecko · Missing values shown as —.</div>",
+   "matched": [
+    "solana",
+    "bitcoin",
+    "ethereum",
+    "bonk",
+    "jupiter-exchange-solana",
+    "dogwifcoin"
+   ],
+   "values": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "spec": 2,
+   "scenario": "quiet",
+   "html": "<div class=\"appgrid\"><section class=\"panel wide\"><h3>Relative 24h returns</h3><div style=\"margin-top:12px\"><div class=\"chartrow\"><span>SOL</span><div class=\"track\"><div class=\"bar \" style=\"width:34.710743801652896%\"></div></div><span>1.26%</span></div><div class=\"chartrow\"><span>BTC</span><div class=\"track\"><div class=\"bar negative\" style=\"width:9.917355371900827%\"></div></div><span>-0.36%</span></div><div class=\"chartrow\"><span>ETH</span><div class=\"track\"><div class=\"bar \" style=\"width:20.66115702479339%\"></div></div><span>0.75%</span></div><div class=\"chartrow\"><span>BONK</span><div class=\"track\"><div class=\"bar \" style=\"width:100%\"></div></div><span>3.63%</span></div><div class=\"chartrow\"><span>JUP</span><div class=\"track\"><div class=\"bar \" style=\"width:28.09917355371901%\"></div></div><span>1.02%</span></div><div class=\"chartrow\"><span>WIF</span><div class=\"track\"><div class=\"bar negative\" style=\"width:52.892561983471076%\"></div></div><span>-1.92%</span></div></div></section><section class=\"panel wide\"><h3>Trading volume</h3><div style=\"margin-top:12px\"><div class=\"chartrow\"><span>SOL</span><div class=\"track\"><div class=\"bar \" style=\"width:9.428571428571429%\"></div></div><span>$990M</span></div><div class=\"chartrow\"><span>BTC</span><div class=\"track\"><div class=\"bar \" style=\"width:100%\"></div></div><span>$10.5B</span></div><div class=\"chartrow\"><span>ETH</span><div class=\"track\"><div class=\"bar \" style=\"width:51.42857142857142%\"></div></div><span>$5.4B</span></div><div class=\"chartrow\"><span>BONK</span><div class=\"track\"><div class=\"bar \" style=\"width:0.8%\"></div></div><span>$84M</span></div><div class=\"chartrow\"><span>JUP</span><div class=\"track\"><div class=\"bar \" style=\"width:0.2714285714285714%\"></div></div><span>$28.5M</span></div><div class=\"chartrow\"><span>WIF</span><div class=\"track\"><div class=\"bar \" style=\"width:0.37142857142857144%\"></div></div><span>$39M</span></div></div></section><section class=\"panel wide\"><h3>Comparable assets</h3><div style=\"margin-top:12px\"><div class=\"tablewrap\"><table><thead><tr><th>Market</th><th>Price</th><th>24h change</th><th>Volume</th><th>Liquidity</th></tr></thead><tbody><tr><td>SOL</td><td>$160</td><td class=\"good\">1.26%</td><td>$990M</td><td>—</td></tr><tr><td>BTC</td><td>$95,000</td><td class=\"bad\">-0.36%</td><td>$10.5B</td><td>—</td></tr><tr><td>ETH</td><td>$3,400</td><td class=\"good\">0.75%</td><td>$5.4B</td><td>—</td></tr><tr><td>BONK</td><td>$0.000025</td><td class=\"good\">3.63%</td><td>$84M</td><td>—</td></tr><tr><td>JUP</td><td>$0.72</td><td class=\"good\">1.02%</td><td>$28.5M</td><td>—</td></tr><tr><td>WIF</td><td>$1.8</td><td class=\"bad\">-1.92%</td><td>$39M</td><td>—</td></tr></tbody></table></div></div></section></div><div class=\"foot\">6 of 6 markets match · Synthetic fixture — not CoinGecko · Missing values shown as —.</div>",
+   "matched": [
+    "solana",
+    "bitcoin",
+    "ethereum",
+    "bonk",
+    "jupiter-exchange-solana",
+    "dogwifcoin"
+   ],
+   "values": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "spec": 3,
+   "scenario": "normal",
+   "html": "<div class=\"appgrid\"><section class=\"panel \"><h3>Market count</h3><div style=\"margin-top:12px\"><div class=\"metric\">6</div><small>count · Price</small></div></section></div><div class=\"foot\">6 of 6 markets match · Synthetic fixture — not CoinGecko · Missing values shown as —.</div>",
+   "matched": [
+    "solana",
+    "bitcoin",
+    "ethereum",
+    "bonk",
+    "jupiter-exchange-solana",
+    "dogwifcoin"
+   ],
+   "values": [
+    6
+   ]
+  },
+  {
+   "spec": 3,
+   "scenario": "storm",
+   "html": "<div class=\"appgrid\"><section class=\"panel \"><h3>Market count</h3><div style=\"margin-top:12px\"><div class=\"metric\">6</div><small>count · Price</small></div></section></div><div class=\"foot\">6 of 6 markets match · Synthetic fixture — not CoinGecko · Missing values shown as —.</div>",
+   "matched": [
+    "solana",
+    "bitcoin",
+    "ethereum",
+    "bonk",
+    "jupiter-exchange-solana",
+    "dogwifcoin"
+   ],
+   "values": [
+    6
+   ]
+  },
+  {
+   "spec": 3,
+   "scenario": "quiet",
+   "html": "<div class=\"appgrid\"><section class=\"panel \"><h3>Market count</h3><div style=\"margin-top:12px\"><div class=\"metric\">6</div><small>count · Price</small></div></section></div><div class=\"foot\">6 of 6 markets match · Synthetic fixture — not CoinGecko · Missing values shown as —.</div>",
+   "matched": [
+    "solana",
+    "bitcoin",
+    "ethereum",
+    "bonk",
+    "jupiter-exchange-solana",
+    "dogwifcoin"
+   ],
+   "values": [
+    6
+   ]
+  },
+  {
+   "spec": 4,
+   "scenario": "normal",
+   "html": "<div class=\"appgrid\"><section class=\"panel \"><h3>avg</h3><div style=\"margin-top:12px\"><div class=\"metric\">-1.07%</div><small>average · 24h price change</small></div></section><section class=\"panel \"><h3>sum</h3><div style=\"margin-top:12px\"><div class=\"metric\">$621,658</div><small>sum · Pool liquidity</small></div></section><section class=\"panel \"><h3>max</h3><div style=\"margin-top:12px\"><div class=\"metric\">$64.2</div><small>max · Price</small></div></section><section class=\"panel \"><h3>missing</h3><div style=\"margin-top:12px\"><div class=\"metric\">—</div><small>average · Market capitalization</small></div></section><section class=\"panel \"><h3>Some &lt;b&gt;text&lt;/b&gt;</h3><div style=\"margin-top:12px\"><p class=\"muted\">Some &lt;b&gt;text&lt;/b&gt;</p></div></section><section class=\"panel wide\"><h3>Range chart</h3><div style=\"margin-top:12px\"><div class=\"chartrow\"><span>SOL / USDC</span><div class=\"track\"><div class=\"bar \" style=\"width:0%\"></div></div><span>—</span></div><div class=\"chartrow\"><span>BONK / SOL</span><div class=\"track\"><div class=\"bar \" style=\"width:0%\"></div></div><span>—</span></div><div class=\"chartrow\"><span>WIF / SOL</span><div class=\"track\"><div class=\"bar \" style=\"width:0%\"></div></div><span>—</span></div><div class=\"chartrow\"><span>ORBIT / SOL</span><div class=\"track\"><div class=\"bar \" style=\"width:0%\"></div></div><span>—</span></div></div></section><section class=\"panel wide\"><h3>t</h3><div style=\"margin-top:12px\"><div class=\"tablewrap\"><table><thead><tr><th>Market</th><th>Price</th><th>24h change</th><th>Volume</th><th>Liquidity</th></tr></thead><tbody><tr><td>SOL / USDC</td><td>$25.23</td><td class=\"bad\">-5.88%</td><td>$1.15M</td><td>$200,299</td></tr><tr><td>BONK / SOL</td><td>$37.57</td><td class=\"bad\">-7.38%</td><td>$894,563</td><td>$106,614</td></tr><tr><td>WIF / SOL</td><td>$64.2</td><td class=\"good\">12.67%</td><td>$1.19M</td><td>$81,675</td></tr><tr><td>ORBIT / SOL</td><td>$55.05</td><td class=\"bad\">-3.67%</td><td>$1.1M</td><td>$233,070</td></tr></tbody></table></div></div></section></div><div class=\"foot\">4 of 6 markets match · Synthetic fixture — not CoinGecko · Missing values shown as —.</div>",
+   "matched": [
+    "demo-pool-0",
+    "demo-pool-1",
+    "demo-pool-3",
+    "demo-pool-5"
+   ],
+   "values": [
+    -1.0654298607259989,
+    621658,
+    64.2,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "spec": 4,
+   "scenario": "storm",
+   "html": "<div class=\"appgrid\"><section class=\"panel \"><h3>avg</h3><div style=\"margin-top:12px\"><div class=\"metric\">—</div><small>average · 24h price change</small></div></section><section class=\"panel \"><h3>sum</h3><div style=\"margin-top:12px\"><div class=\"metric\">—</div><small>sum · Pool liquidity</small></div></section><section class=\"panel \"><h3>max</h3><div style=\"margin-top:12px\"><div class=\"metric\">—</div><small>max · Price</small></div></section><section class=\"panel \"><h3>missing</h3><div style=\"margin-top:12px\"><div class=\"metric\">—</div><small>average · Market capitalization</small></div></section><section class=\"panel \"><h3>Some &lt;b&gt;text&lt;/b&gt;</h3><div style=\"margin-top:12px\"><p class=\"muted\">Some &lt;b&gt;text&lt;/b&gt;</p></div></section><section class=\"panel wide\"><h3>Range chart</h3><div style=\"margin-top:12px\"><div class=\"empty\">No matching rows</div></div></section><section class=\"panel wide\"><h3>t</h3><div style=\"margin-top:12px\"><div class=\"tablewrap\"><table><thead><tr><th>Market</th><th>Price</th><th>24h change</th><th>Volume</th><th>Liquidity</th></tr></thead><tbody></tbody></table><p class=\"muted\">No matching markets.</p></div></div></section></div><div class=\"foot\">0 of 6 markets match · Synthetic fixture — not CoinGecko · Missing values shown as —.</div>",
+   "matched": [],
+   "values": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "spec": 4,
+   "scenario": "quiet",
+   "html": "<div class=\"appgrid\"><section class=\"panel \"><h3>avg</h3><div style=\"margin-top:12px\"><div class=\"metric\">1.32%</div><small>average · 24h price change</small></div></section><section class=\"panel \"><h3>sum</h3><div style=\"margin-top:12px\"><div class=\"metric\">$6.24M</div><small>sum · Pool liquidity</small></div></section><section class=\"panel \"><h3>max</h3><div style=\"margin-top:12px\"><div class=\"metric\">$87.38</div><small>max · Price</small></div></section><section class=\"panel \"><h3>missing</h3><div style=\"margin-top:12px\"><div class=\"metric\">—</div><small>average · Market capitalization</small></div></section><section class=\"panel \"><h3>Some &lt;b&gt;text&lt;/b&gt;</h3><div style=\"margin-top:12px\"><p class=\"muted\">Some &lt;b&gt;text&lt;/b&gt;</p></div></section><section class=\"panel wide\"><h3>Range chart</h3><div style=\"margin-top:12px\"><div class=\"chartrow\"><span>SOL / USDC</span><div class=\"track\"><div class=\"bar \" style=\"width:0%\"></div></div><span>—</span></div><div class=\"chartrow\"><span>BONK / SOL</span><div class=\"track\"><div class=\"bar \" style=\"width:0%\"></div></div><span>—</span></div><div class=\"chartrow\"><span>JUP / USDC</span><div class=\"track\"><div class=\"bar \" style=\"width:0%\"></div></div><span>—</span></div><div class=\"chartrow\"><span>WIF / SOL</span><div class=\"track\"><div class=\"bar \" style=\"width:0%\"></div></div><span>—</span></div><div class=\"chartrow\"><span>DEMO / SOL</span><div class=\"track\"><div class=\"bar \" style=\"width:0%\"></div></div><span>—</span></div><div class=\"chartrow\"><span>ORBIT / SOL</span><div class=\"track\"><div class=\"bar \" style=\"width:0%\"></div></div><span>—</span></div></div></section><section class=\"panel wide\"><h3>t</h3><div style=\"margin-top:12px\"><div class=\"tablewrap\"><table><thead><tr><th>Market</th><th>Price</th><th>24h change</th><th>Volume</th><th>Liquidity</th></tr></thead><tbody><tr><td>SOL / USDC</td><td>$25.23</td><td class=\"bad\">-1.77%</td><td>$346,369</td><td>$667,663</td></tr><tr><td>BONK / SOL</td><td>$37.57</td><td class=\"bad\">-2.22%</td><td>$268,369</td><td>$355,380</td></tr><tr><td>JUP / USDC</td><td>$87.38</td><td class=\"good\">4.76%</td><td>$511,922</td><td>$1.5M</td></tr><tr><td>WIF / SOL</td><td>$64.2</td><td class=\"good\">3.80%</td><td>$357,882</td><td>$272,250</td></tr><tr><td>DEMO / SOL</td><td>$14.02</td><td class=\"good\">4.44%</td><td>$554,733</td><td>$2.67M</td></tr><tr><td>ORBIT / SOL</td><td>$55.05</td><td class=\"bad\">-1.10%</td><td>$330,051</td><td>$776,900</td></tr></tbody></table></div></div></section></div><div class=\"foot\">6 of 6 markets match · Synthetic fixture — not CoinGecko · Missing values shown as —.</div>",
+   "matched": [
+    "demo-pool-0",
+    "demo-pool-1",
+    "demo-pool-2",
+    "demo-pool-3",
+    "demo-pool-4",
+    "demo-pool-5"
+   ],
+   "values": [
+    1.3205810900777577,
+    6239630,
+    87.38,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "spec": 5,
+   "scenario": "normal",
+   "html": "<div class=\"appgrid\"><section class=\"panel \"><h3>n</h3><div style=\"margin-top:12px\"><div class=\"metric\">1</div><small>count · Price</small></div></section><section class=\"panel wide\"><h3>t</h3><div style=\"margin-top:12px\"><div class=\"tablewrap\"><table><thead><tr><th>Market</th><th>Price</th><th>24h change</th><th>Volume</th><th>Liquidity</th></tr></thead><tbody><tr><td>SOL</td><td>$160</td><td class=\"good\">4.20%</td><td>$3.3B</td><td>—</td></tr></tbody></table></div></div></section></div><div class=\"foot\">1 of 6 markets match · Synthetic fixture — not CoinGecko · Missing values shown as —.</div>",
+   "matched": [
+    "solana"
+   ],
+   "values": [
+    1,
+    null
+   ]
+  },
+  {
+   "spec": 5,
+   "scenario": "storm",
+   "html": "<div class=\"appgrid\"><section class=\"panel \"><h3>n</h3><div style=\"margin-top:12px\"><div class=\"metric\">1</div><small>count · Price</small></div></section><section class=\"panel wide\"><h3>t</h3><div style=\"margin-top:12px\"><div class=\"tablewrap\"><table><thead><tr><th>Market</th><th>Price</th><th>24h change</th><th>Volume</th><th>Liquidity</th></tr></thead><tbody><tr><td>SOL</td><td>$160</td><td class=\"good\">10.92%</td><td>$8.58B</td><td>—</td></tr></tbody></table></div></div></section></div><div class=\"foot\">1 of 6 markets match · Synthetic fixture — not CoinGecko · Missing values shown as —.</div>",
+   "matched": [
+    "solana"
+   ],
+   "values": [
+    1,
+    null
+   ]
+  },
+  {
+   "spec": 5,
+   "scenario": "quiet",
+   "html": "<div class=\"appgrid\"><section class=\"panel \"><h3>n</h3><div style=\"margin-top:12px\"><div class=\"metric\">1</div><small>count · Price</small></div></section><section class=\"panel wide\"><h3>t</h3><div style=\"margin-top:12px\"><div class=\"tablewrap\"><table><thead><tr><th>Market</th><th>Price</th><th>24h change</th><th>Volume</th><th>Liquidity</th></tr></thead><tbody><tr><td>SOL</td><td>$160</td><td class=\"good\">1.26%</td><td>$990M</td><td>—</td></tr></tbody></table></div></div></section></div><div class=\"foot\">1 of 6 markets match · Synthetic fixture — not CoinGecko · Missing values shown as —.</div>",
+   "matched": [
+    "solana"
+   ],
+   "values": [
+    1,
+    null
+   ]
+  },
+  {
+   "spec": 6,
+   "scenario": "normal",
+   "html": "<div class=\"appgrid\"><section class=\"panel \"><h3>n</h3><div style=\"margin-top:12px\"><div class=\"metric\">0</div><small>count · Price</small></div></section><section class=\"panel \"><h3>avg</h3><div style=\"margin-top:12px\"><div class=\"metric\">—</div><small>average · Price</small></div></section><section class=\"panel wide\"><h3>c</h3><div style=\"margin-top:12px\"><div class=\"empty\">No matching rows</div></div></section><section class=\"panel wide\"><h3>t</h3><div style=\"margin-top:12px\"><div class=\"tablewrap\"><table><thead><tr><th>Market</th><th>Price</th><th>24h change</th><th>Volume</th><th>Liquidity</th></tr></thead><tbody></tbody></table><p class=\"muted\">No matching markets.</p></div></div></section></div><div class=\"foot\">0 of 6 markets match · Synthetic fixture — not CoinGecko · Missing values shown as —.</div>",
+   "matched": [],
+   "values": [
+    0,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "spec": 6,
+   "scenario": "storm",
+   "html": "<div class=\"appgrid\"><section class=\"panel \"><h3>n</h3><div style=\"margin-top:12px\"><div class=\"metric\">0</div><small>count · Price</small></div></section><section class=\"panel \"><h3>avg</h3><div style=\"margin-top:12px\"><div class=\"metric\">—</div><small>average · Price</small></div></section><section class=\"panel wide\"><h3>c</h3><div style=\"margin-top:12px\"><div class=\"empty\">No matching rows</div></div></section><section class=\"panel wide\"><h3>t</h3><div style=\"margin-top:12px\"><div class=\"tablewrap\"><table><thead><tr><th>Market</th><th>Price</th><th>24h change</th><th>Volume</th><th>Liquidity</th></tr></thead><tbody></tbody></table><p class=\"muted\">No matching markets.</p></div></div></section></div><div class=\"foot\">0 of 6 markets match · Synthetic fixture — not CoinGecko · Missing values shown as —.</div>",
+   "matched": [],
+   "values": [
+    0,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "spec": 6,
+   "scenario": "quiet",
+   "html": "<div class=\"appgrid\"><section class=\"panel \"><h3>n</h3><div style=\"margin-top:12px\"><div class=\"metric\">0</div><small>count · Price</small></div></section><section class=\"panel \"><h3>avg</h3><div style=\"margin-top:12px\"><div class=\"metric\">—</div><small>average · Price</small></div></section><section class=\"panel wide\"><h3>c</h3><div style=\"margin-top:12px\"><div class=\"empty\">No matching rows</div></div></section><section class=\"panel wide\"><h3>t</h3><div style=\"margin-top:12px\"><div class=\"tablewrap\"><table><thead><tr><th>Market</th><th>Price</th><th>24h change</th><th>Volume</th><th>Liquidity</th></tr></thead><tbody></tbody></table><p class=\"muted\">No matching markets.</p></div></div></section></div><div class=\"foot\">0 of 6 markets match · Synthetic fixture — not CoinGecko · Missing values shown as —.</div>",
+   "matched": [],
+   "values": [
+    0,
+    null,
+    null,
+    null
+   ]
+  }
+ ],
+ "rejections": [
+  [
+   "wrong type",
+   "Invalid type"
+  ],
+  [
+   "no widgets",
+   "Add at least one widget"
+  ],
+  [
+   "code widget",
+   "Invalid widget kind"
+  ],
+  [
+   "too many filters",
+   "Invalid filters"
+  ],
+  [
+   "NaN threshold",
+   "Invalid threshold"
+  ],
+  [
+   "long title",
+   "Invalid title"
+  ],
+  [
+   "bad theme",
+   "Invalid theme"
+  ]
+ ]
+}

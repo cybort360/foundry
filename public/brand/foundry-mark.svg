@@ -1,0 +1,5 @@
+<svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+  <rect x="1" y="1" width="30" height="30" rx="7" fill="#202125" stroke="#474a50"/>
+  <path d="M7 7H25V12H12V16H21V21H12V26H7V7Z" fill="#f4f6f7"/>
+  <rect x="23" y="23" width="5" height="5" rx="1" fill="#e0a37b"/>
+</svg>

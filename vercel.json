@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "NODE_ENV=production node scripts/build-vercel.ts",
+  "fluid": true,
+  "functions": {
+    "server.js": {
+      "includeFiles": "{dist/web/**,public/**,drizzle/**}",
+      "maxDuration": 60
+    }
+  }
+}

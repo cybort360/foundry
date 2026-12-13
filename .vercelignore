@@ -1,0 +1,14 @@
+.env
+.env.*
+.storage
+.git
+node_modules
+test-results
+playwright-report
+.impeccable
+.agents
+.codex
+e2e
+tests
+videos
+*.log

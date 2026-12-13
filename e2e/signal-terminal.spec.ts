@@ -1,0 +1,84 @@
+import {test, expect, noHorizontalOverflow} from './fixtures.ts';
+
+test('Signal homepage controls carry into the editable Studio graph', async ({page}) => {
+  await page.setViewportSize({width:1440,height:1000});
+  await page.goto('/foundry/examples');
+  await expect(page.locator('#signal-status')).toContainText('change a control');
+  await expect(page.locator('#signal-experience table tbody tr').first()).toBeVisible();
+  await page.locator('#example-0').click();
+  await expect(page.locator('#signal-status')).toContainText('change a control');
+  await expect(page.locator('#signal-experience')).not.toContainText('unavailable');
+  await page.locator('#example-2').click();
+  await expect(page.locator('#signal-experience select')).toHaveCount(3);
+  await expect(page.locator('#signal-status')).toContainText('change a control');
+  await page.locator('#example-1').click();
+  const slider = page.locator('#signal-experience input[type=range]');
+  await slider.fill('250000');
+  await slider.dispatchEvent('input');
+  await expect(page.locator('#signal-experience table tbody tr')).toHaveCount(5);
+  await noHorizontalOverflow(page);
+  await page.mouse.move(0,0);
+  await page.screenshot({path:'.impeccable/review/signal-home-desktop.png',fullPage:true});
+  await page.setViewportSize({width:848,height:1000});
+  await page.screenshot({path:'.impeccable/review/signal-home-reference-width.png',fullPage:true});
+  await page.setViewportSize({width:1440,height:1000});
+  await page.locator('#signal-edit').click();
+  await expect(page).toHaveURL(/studio\?project=/);
+  await expect(page.getByRole('tab', {name:'Preview',exact:true})).toHaveAttribute('aria-selected','true');
+  await expect(page.locator('#canvas table tbody tr')).toHaveCount(5);
+  const plot = await page.locator('#canvas [data-cid="liquidityPlot"]').boundingBox();
+  const controls = await page.locator('#canvas [data-cid="poolResults"]').boundingBox();
+  expect(controls!.x).toBeGreaterThan(plot!.x);
+  expect(Math.abs(controls!.y - plot!.y)).toBeLessThan(4);
+  await page.screenshot({path:'.impeccable/review/simpler-preview.png',fullPage:true});
+  await page.getByRole('tab', {name:'Logic',exact:true}).click();
+  await page.locator('[data-flow-node="filtered"]').click();
+  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem(`foundry.project.${new URLSearchParams(location.search).get('project')}`)!).spec.inputs[0].initial)).toBe(250000);
+  await page.locator('#data-mode').selectOption('demo');
+  await expect(page.locator('#panel-body table tbody tr')).toHaveCount(5);
+  await page.locator('#props [data-path="graph.0.config.op"]').selectOption('<=');
+  await expect(page.locator('#panel-body table tbody tr')).toHaveCount(1);
+  await page.getByRole('button', {name:'Undo',exact:true}).click();
+  await expect(page.locator('#panel-body table tbody tr')).toHaveCount(5);
+  await noHorizontalOverflow(page);
+  await page.screenshot({path:'.impeccable/review/signal-studio-desktop.png',fullPage:true});
+  await page.setViewportSize({width:390,height:844});
+  await noHorizontalOverflow(page);
+  await page.screenshot({path:'.impeccable/review/signal-studio-phone.png',fullPage:true});
+  await page.goto('/foundry/examples');
+  await expect(page.locator('#signal-status')).toContainText('change a control');
+  await noHorizontalOverflow(page);
+  await page.screenshot({path:'.impeccable/review/signal-home-phone.png',fullPage:true});
+});
+
+
+test('three starters open working previews and the full template library stays available', async ({page}) => {
+  for (const [key, title] of [['scout','Scout'],['pulse','Pulse'],['compare','Compare']]) {
+    await page.goto('/foundry/studio');
+    await expect(page.locator('.starter-choice')).toHaveCount(3);
+    await expect(page.locator('#all-templates')).not.toHaveAttribute('open');
+    await expect(page.locator('.template-card')).toHaveCount(12);
+    await page.locator(`.starter-choice[href$="starter=${key}"]`).click();
+    await expect(page.getByLabel('Application name')).toHaveValue(title!);
+    await expect(page.getByRole('tab', {name:'Preview',exact:true})).toHaveAttribute('aria-selected','true');
+    await expect(page.locator('#canvas .app3')).toBeVisible();
+    await expect(page.locator('.ws-bottom')).toBeHidden();
+    await page.getByRole('tab', {name:'Design',exact:true}).click();
+    await expect(page.locator('#props')).toBeVisible();
+  }
+  await page.goto('/foundry/studio');
+  await page.screenshot({path:'.impeccable/review/simpler-starters-desktop.png',fullPage:true});
+  await page.setViewportSize({width:390,height:844});
+  await noHorizontalOverflow(page);
+  await page.screenshot({path:'.impeccable/review/simpler-starters-phone.png',fullPage:true});
+  await page.locator('.starter-choice[href$="starter=scout"]').click();
+  await expect(page.getByRole('tab', {name:'Preview',exact:true})).toHaveAttribute('aria-selected','true');
+  await noHorizontalOverflow(page);
+  await page.screenshot({path:'.impeccable/review/simpler-preview-phone.png',fullPage:true});
+  await page.goto('/foundry/apps');
+  await expect(page.locator('.filter-disclosure')).not.toHaveAttribute('open');
+  await expect(page.locator('#apps-h')).toBeVisible();
+  await page.locator('.filter-disclosure > summary').click();
+  await expect(page.getByLabel('Sort by')).toBeVisible();
+  await noHorizontalOverflow(page);
+});

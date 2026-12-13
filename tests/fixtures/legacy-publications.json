@@ -1,0 +1,196 @@
+[
+  {
+    "id": "0b769259-d813-4105-ad3b-691844d5e36e",
+    "createdAt": "2026-12-10T00:48:05.302Z",
+    "parent": null,
+    "spec": {
+      "type": "foundry",
+      "title": "Scout",
+      "description": "Discover Solana pools that meet your liquidity and momentum requirements.",
+      "author": "Foundry Studio",
+      "theme": "amber",
+      "source": "pools",
+      "filters": [
+        {
+          "metric": "liquidity",
+          "op": "gte",
+          "value": 100000
+        },
+        {
+          "metric": "change",
+          "op": "gte",
+          "value": 0
+        }
+      ],
+      "widgets": [
+        {
+          "kind": "metric",
+          "title": "Qualified pools",
+          "metric": "price",
+          "operation": "count"
+        },
+        {
+          "kind": "chart",
+          "title": "Pool liquidity",
+          "metric": "liquidity",
+          "operation": "average"
+        },
+        {
+          "kind": "table",
+          "title": "Qualified markets",
+          "metric": "change",
+          "operation": "average"
+        }
+      ]
+    }
+  },
+  {
+    "id": "28e2eb51-7d6d-4855-a266-1ee1f4faca0c",
+    "createdAt": "2026-12-10T00:48:05.309Z",
+    "parent": "0b769259-d813-4105-ad3b-691844d5e36e",
+    "spec": {
+      "type": "foundry",
+      "title": "Scout remix",
+      "description": "Discover Solana pools that meet your liquidity and momentum requirements.",
+      "author": "Foundry Studio",
+      "theme": "amber",
+      "source": "pools",
+      "filters": [
+        {
+          "metric": "liquidity",
+          "op": "gte",
+          "value": 100000
+        },
+        {
+          "metric": "change",
+          "op": "gte",
+          "value": 0
+        }
+      ],
+      "widgets": [
+        {
+          "kind": "metric",
+          "title": "Qualified pools",
+          "metric": "price",
+          "operation": "count"
+        },
+        {
+          "kind": "chart",
+          "title": "Pool liquidity",
+          "metric": "liquidity",
+          "operation": "average"
+        },
+        {
+          "kind": "table",
+          "title": "Qualified markets",
+          "metric": "change",
+          "operation": "average"
+        }
+      ]
+    }
+  },
+  {
+    "id": "c1fd39ba-aed7-4b9d-98de-60493da81cd9",
+    "createdAt": "2026-12-10T00:48:05.310Z",
+    "parent": null,
+    "spec": {
+      "type": "foundry",
+      "title": "Pulse",
+      "description": "Compare market momentum and trading activity across a curated asset universe.",
+      "author": "Foundry Studio",
+      "theme": "mint",
+      "source": "coins",
+      "filters": [],
+      "widgets": [
+        {
+          "kind": "metric",
+          "title": "Tracked assets",
+          "metric": "price",
+          "operation": "count"
+        },
+        {
+          "kind": "metric",
+          "title": "Combined volume",
+          "metric": "volume",
+          "operation": "sum"
+        },
+        {
+          "kind": "chart",
+          "title": "24h momentum",
+          "metric": "change",
+          "operation": "average"
+        },
+        {
+          "kind": "table",
+          "title": "Market overview",
+          "metric": "change",
+          "operation": "average"
+        }
+      ]
+    }
+  },
+  {
+    "id": "a24a6a0f-6947-45df-9602-aa5539107653",
+    "createdAt": "2026-12-10T00:48:05.312Z",
+    "parent": "0b769259-d813-4105-ad3b-691844d5e36e",
+    "spec": {
+      "type": "foundry",
+      "title": "Remix of remix",
+      "description": "d",
+      "author": "a",
+      "theme": "blue",
+      "source": "pools",
+      "filters": [
+        {
+          "metric": "volume",
+          "op": "lte",
+          "value": 1500000
+        }
+      ],
+      "widgets": [
+        {
+          "kind": "metric",
+          "title": "avg",
+          "metric": "change",
+          "operation": "average"
+        },
+        {
+          "kind": "metric",
+          "title": "sum",
+          "metric": "liquidity",
+          "operation": "sum"
+        },
+        {
+          "kind": "metric",
+          "title": "max",
+          "metric": "price",
+          "operation": "max"
+        },
+        {
+          "kind": "metric",
+          "title": "missing",
+          "metric": "marketCap",
+          "operation": "average"
+        },
+        {
+          "kind": "text",
+          "title": "Some <b>text</b>",
+          "metric": "change",
+          "operation": "average"
+        },
+        {
+          "kind": "chart",
+          "title": "Range chart",
+          "metric": "range",
+          "operation": "average"
+        },
+        {
+          "kind": "table",
+          "title": "t",
+          "metric": "price",
+          "operation": "count"
+        }
+      ]
+    }
+  }
+]

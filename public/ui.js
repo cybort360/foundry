@@ -1,0 +1,2 @@
+export const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export const fmt=(n,unit='')=>n===null||!Number.isFinite(n)?'—':unit==='%'?`${n.toFixed(2)}%`:unit==='USD'?`$${Intl.NumberFormat('en-US',{notation:Math.abs(n)>=1e6?'compact':'standard',maximumFractionDigits:Math.abs(n)<1?8:2}).format(n)}`:Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);

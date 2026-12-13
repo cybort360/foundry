@@ -1,0 +1,21 @@
+{
+  "verifiedDate": "2026-12-13",
+  "team": "octanes-projects",
+  "project": "foundry-standalone",
+  "deploymentId": "dpl_AJSHch5DckVv8mXBoJsqQ3Cgoqh1",
+  "deploymentState": "READY",
+  "productionOrigin": "https://foundry-standalone.vercel.app",
+  "storage": {"driver": "postgres", "provider": "Neon", "plan": "free_v3", "healthy": true},
+  "dataMode": "live-and-synthetic",
+  "liveData": {"enabled": true, "tier": "analyst", "requestsPerMinutePerInstance": 30, "verified": ["CoinGecko coin snapshot", "Solana trending pool snapshot", "Explorer live CoinGecko preview"], "passed": true},
+  "marketplaceMode": "off",
+  "hostedBrowserChecks": {
+    "passed": true,
+    "widths": [1440, 390],
+    "checks": ["page navigation", "no horizontal overflow", "collapsible FAQ", "wallet message signature authentication", "secure session cookie", "save private draft", "publish app", "independent visitor interaction", "verification account deletion", "app inaccessible after cleanup"],
+    "temporaryAccountCleaned": true
+  },
+  "runtimeErrorLogsReturned": 0,
+  "evidence": ["test-results/hosted/faq-1440.png", "test-results/hosted/faq-390.png", "test-results/hosted/published-app.png", "test-results/hosted/live-explorer.png"],
+  "limits": ["Physical wallet extension checks were reported complete by the user. Hosted automation uses an injected Wallet Standard provider with real ed25519 signatures.", "Real-money payments and provider WebSocket streaming are disabled.", "No continuous monitoring or production backup restore drill was configured during deployment."]
+}

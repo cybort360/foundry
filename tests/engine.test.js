@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {normalize,filterRows,calc} from '../public/engine.js';
+import {apps as templates} from '../public/templates.js';
+import {validateSpec} from '../src/spec.js';
+import {demoSnapshot,mapCoins,mapPools,makeGateway} from '../src/market.js';
+test('normalization clamps and rejects invalid data',()=>{assert.equal(normalize(50,0,100),50);assert.equal(normalize(200,0,100),100);assert.equal(normalize(-1,0,100),0);assert.equal(normalize(null,0,100),null);assert.equal(normalize(2,3,3),null);});
+test('market adapters preserve unavailable fields',()=>{const c=mapCoins([{id:'x',symbol:'x',current_price:10,high_24h:12,low_24h:8}])[0];assert.equal(c.range,40);assert.equal(c.liquidity,null);const p=mapPools({data:[{attributes:{address:'abc',name:'A/B',reserve_in_usd:'1000'}}]})[0];assert.equal(p.liquidity,1000);assert.equal(p.change,null);});
+test('gateway batches repeated requests and never silently falls back',async()=>{let calls=0;const g=makeGateway({key:'test',fetcher:async()=>{calls++;return {ok:true,json:async()=>[{id:'solana',symbol:'sol',current_price:10}]};}});const [a,b]=await Promise.all([g.get('coins'),g.get('coins')]);assert.equal(a.mode,'live');assert.deepEqual(a,b);await g.get('coins');assert.equal(calls,1);await assert.rejects(makeGateway().get('coins'));await assert.rejects(makeGateway({key:'test',fetcher:async()=>({ok:false,status:429})}).get('coins'),/429/);});
+test('filters and calculations reject missing fields',()=>{const rows=[{price:10,liquidity:null},{price:20,liquidity:200}];assert.equal(filterRows(rows,[{metric:'liquidity',op:'gte',value:0}]).length,1);assert.equal(calc(rows,'price','sum'),30);assert.equal(calc(rows,'liquidity','average'),200);assert.equal(calc([],'price','average'),null);});
+test('all templates valid and foreign product rejected',()=>{for(const s of templates)assert.deepEqual(validateSpec(s),s);assert.throws(()=>validateSpec({...templates[0],type:'mod'}));});
+test('arbitrary widget code rejected',()=>{const a=structuredClone(templates[0]);a.widgets[0].kind='javascript';assert.throws(()=>validateSpec(a));});

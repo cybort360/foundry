@@ -1,0 +1,117 @@
+/* Signal Terminal platform shell. Application output owns its own surface tokens. */
+body.signal-platform {
+  --ink-btn: var(--accent);
+  --ink-btn-text: var(--accent-ink);
+}
+.signal-platform main.wrap { padding-top: 44px; }
+.signal-platform main > .section-head,
+.signal-platform main > .stack > .section-head { margin-bottom: 28px; padding-bottom: 24px; }
+.signal-platform :is(.section-head, .results-head, .app-head) h1 { letter-spacing: -.04em; line-height: 1.08; }
+.signal-platform .section-head p { margin-top: 10px; max-width: 68ch; font-size: 14px; line-height: 1.65; }
+.signal-platform .kicker { color: var(--text-3); font-size: 11px; font-weight: 500; margin-bottom: 8px; }
+.signal-platform .card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-3);
+  padding: 18px;
+  gap: 12px;
+}
+.signal-platform .card .cover { margin-top: 0; border-color: var(--rule); }
+.signal-platform .card h3 { font-size: 17px; letter-spacing: -.02em; }
+.signal-platform .card p { color: var(--text-2); font-size: 13px; }
+.signal-platform .card:focus-within { border-color: var(--accent); }
+.signal-platform .card .row:last-child { padding-top: 10px; border-top: 1px solid var(--rule); }
+.signal-platform .template-card > .button { margin-top: 4px; }
+.signal-platform .filter-rail {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-3);
+  padding: 18px;
+  gap: 24px;
+}
+.signal-platform .filter-rail form { padding-top: 18px; border-top: 1px solid var(--rule); }
+.signal-platform .filter-rail li a[aria-current=true] { background: var(--accent-soft); color: var(--accent); }
+.signal-platform .filter-rail h2 { color: var(--text-2); }
+.signal-platform .results-head { min-height: 58px; padding-bottom: 20px; margin-bottom: 24px; }
+.signal-platform .catalog { padding: 18px 12px; }
+.signal-platform .catalog .kicker { padding: 0 8px; }
+.signal-platform .catalog .datasets button { padding: 9px 10px; }
+.signal-platform .catalog .datasets button.active { background: var(--accent-soft); color: var(--accent); }
+.signal-platform .catalog .datasets button small { margin-left: auto; }
+.signal-platform .app-head { padding-bottom: 24px; }
+.signal-platform .app-stage { padding: 22px; border-color: var(--rule); border-radius: var(--r-3); }
+.signal-platform .app-stage .app3 { background: transparent; }
+.signal-platform #preview-panel { padding: 0; gap: 0; overflow: hidden; }
+.signal-platform #preview-panel > .run-bar { margin: 0; padding: 14px 20px; }
+.signal-platform #preview-panel > .app-stage { border: 0; border-radius: 0; }
+.signal-platform #preview-panel > :is(#attribution, #data-sources):not(:empty) { padding: 16px 20px; border-top: 1px solid var(--rule); }
+.signal-platform :is(.stats, .stat-row) { font-variant-numeric: tabular-nums; }
+.signal-platform .stat-row { border-block: 1px solid var(--rule); padding: 16px 0; gap: 16px 32px; }
+.signal-platform .stat-row dd { margin-top: 4px; font: 550 18px var(--font-ui); }
+.signal-platform .projects { gap: 0; border: 1px solid var(--rule); border-radius: var(--r-3); overflow: hidden; }
+.signal-platform .projects li { padding: 16px 20px; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; }
+.signal-platform .projects li:last-child { border-bottom: 0; }
+.signal-platform :is(.dash-grid, .detail-cols) > .panel > h3 { padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.signal-platform .foot { margin-top: 20px; }
+.signal-platform .foot-brand { color: var(--text); }
+@media (max-width: 860px) {
+  .signal-platform main.wrap { padding-top: 28px; }
+  .signal-platform .filter-rail { position: static; }
+  .signal-platform .catalog .datasets button { flex-wrap: wrap; }
+  .signal-platform .catalog .datasets button small { margin-left: 0; }
+}
+@media (max-width: 600px) {
+  .signal-platform .card { padding: 16px; }
+  .signal-platform .app-stage { padding: 14px; }
+  .signal-platform #preview-panel > .run-bar { padding: 14px; }
+  .signal-platform .app-head .actions { width: 100%; }
+  .signal-platform .projects li { padding: 16px; }
+  .signal-platform .stat-row { gap: 12px 24px; }
+}
+/* The editor fills the viewport beneath the shared masthead. */
+.signal-platform.studio-page main.wrap { padding: 0; }
+@media print {
+  body.signal-platform { --bg: #fff; --text: #000; background: #fff; color: #000; }
+}
+.signal-platform .stat-row > div { min-width: 100px; padding-right: 20px; }
+.signal-platform .stat-row dt { font-size: 12px; }
+.signal-platform .stat-row dd { margin: 4px 0 0; }
+.signal-platform .dash-grid .projects { border: 0; border-radius: 0; }
+.signal-platform .dash-grid .projects li { padding: 14px 0; background: transparent; }
+.signal-platform .dash-grid .projects li:first-child { padding-top: 0; }
+/* Goal-based starting points and optional mobile filters. */
+.starter-list { border-block: 1px solid var(--rule); }
+.starter-choice { display: grid; grid-template-columns: 24px minmax(0,1fr) 20px; align-items: center; gap: 20px; padding: 22px 12px; border-bottom: 1px solid var(--rule); }
+.starter-choice:last-child { border-bottom: 0; }
+.starter-choice:hover { background: var(--surface); color: var(--text); }
+.starter-choice > .icon { color: var(--accent); width: 22px; height: 22px; }
+.starter-choice h3 { font-size: 17px; margin-bottom: 5px; }
+.starter-choice p { color: var(--text-2); font-size: 13px; }
+.starter-choice small { display: block; color: var(--accent); margin-top: 7px; font-size: 11px; }
+.all-templates { margin-top: 28px; }
+.filter-fields { display: grid; gap: 24px; }
+@media(min-width:861px) { .filter-disclosure > summary { display: none; } }
+@media(max-width:860px) {
+  .signal-platform .filter-rail { padding: 14px 16px; }
+  .filter-disclosure > summary { color: var(--text); font-size: 14px; }
+  .filter-disclosure[open] > summary { margin-bottom: 22px; }
+  .starter-choice { gap: 14px; padding: 20px 6px; }
+}
+.starter-section { margin-top: 32px; }
+#inspect-form { align-items: flex-end; }
+.wallet-picker { max-width: 420px; }
+.wallet-picker h2 { font-size: 23px; }
+.wallet-picker .wallet-choices { display: grid; gap: 8px; max-height: min(360px,45vh); overflow-y: auto; }
+.wallet-picker .wallet-choice { justify-content: space-between; width: 100%; min-height: 48px; padding: 12px 14px; white-space: normal; text-align: left; }
+.wallet-picker .wallet-choice > span { overflow-wrap: anywhere; }
+.wallet-picker [data-close] { padding: 8px; }
+.account-menu { position: relative; }
+.account-menu > summary { display: flex; align-items: center; justify-content: center; min-width: 30px; min-height: 30px; border: 1px solid var(--rule-strong); border-radius: var(--r-2); color: var(--text-2); }
+.account-menu > summary::before { display: none; }
+.account-menu[open] > summary { margin-bottom: 0; color: var(--accent); }
+.account-menu > .stack { position: absolute; right: 0; top: calc(100% + 8px); z-index: 40; width: 210px; padding: 12px; gap: 8px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-2); box-shadow: var(--e-3); }
+.account-menu .help { padding: 2px 2px 6px; }
+.account-menu button { justify-content: flex-start; min-height: 38px; }
+@media(max-width:600px) {
+  .account-menu > .stack { position: fixed; right: var(--gutter); top: auto; margin-top: 8px; max-width: calc(100vw - 32px); }
+}
